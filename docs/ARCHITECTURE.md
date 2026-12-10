@@ -135,8 +135,13 @@ knowledge-base/
   inbox/
 ```
 
-Compose bind-mounts this directory from the host. File publication uses a fully
-written same-directory temporary file and a hard-link no-replace operation.
+Development Compose bind-mounts `./knowledge-base` from the host. The
+`pkm-notes` launcher mounts the folder saved by the wizard at
+`/app/knowledge-base` in both app and worker. Both services use the host
+user's UID and GID for the notes mount.
+
+File publication uses a fully written same-directory temporary file and a
+hard-link no-replace operation.
 Local Git publication additionally requires this exact directory to be an
 initialized non-bare Git top-level with an attached branch and repository-local
 author identity.

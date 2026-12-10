@@ -31,8 +31,35 @@ system if a check fails.
 The wizard saves the absolute notes path in `setup.json` under
 `~/.config/pkm-telegram-bot/` on Ubuntu (or under an absolute
 `$XDG_CONFIG_HOME/pkm-telegram-bot/` when set) and under
-`~/Library/Application Support/pkm-telegram-bot/` on macOS. This file records
-the storage choice for a future bot setup step.
+`~/Library/Application Support/pkm-telegram-bot/` on macOS.
+
+## Start with the saved notes folder
+
+From the project folder, run the launcher after completing the wizard.
+
+```bash
+python3 -m app.start_notes
+```
+
+The launcher reads the saved folder on every start. It checks write access
+from your terminal and from Docker, initializes its local database, and starts
+the app and worker in the separate `pkm-notes` Compose project. Use Docker
+Compose v2 with support for the [`!reset` tag](https://docs.docker.com/reference/compose-file/merge/#reset-value).
+
+New Markdown files appear under `inbox/` inside the selected folder. If that
+folder is in an Obsidian vault, the files appear there directly. Git is
+optional and Telegram polling is disabled by default.
+
+If setup is missing, run the wizard first. If the saved folder has moved,
+restore it or run the wizard to choose a new folder. If the launcher reports a
+permission error, restore write access for your user and Docker, then rerun it.
+
+To stop the project while retaining its database and notes, run this from the
+project folder.
+
+```bash
+docker compose --env-file /dev/null --project-name pkm-notes down
+```
 
 ## Development requirements
 
