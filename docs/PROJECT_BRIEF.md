@@ -2,92 +2,29 @@
 
 ## Product definition
 
-This project is a Telegram bot that captures chaotic personal knowledge inputs and turns them into structured Markdown artifacts stored in a Git-backed knowledge base.
+PKM Telegram Bot captures private Telegram text messages and saves each one
+as Markdown in a local folder, including a subfolder of an Obsidian vault.
+The project stays focused on local text capture and reliable background
+processing.
 
-The bot should support, over time:
+The app acknowledges a message after PostgreSQL commits it together with its
+processing task. The dispatcher sends the task through Redis to a worker,
+which writes a deterministic note to `inbox/` and records its file metadata.
+Repeated delivery of the same message leaves one note. Local Git publication
+is optional.
 
-* text messages
-* voice notes
-* images
-* links to articles, GitHub, documentation, and videos
-* files and PDFs in later versions
+## Project scope
 
-## MVP definition
+Search and analysis of the knowledge base through Telegram, including
+AI/RAG and manual AI enrichment, are outside the project scope. Telegram
+linking wizards, additional operating systems, and installers are also
+outside scope.
 
-The MVP should process Telegram text messages end-to-end:
+## Architecture
 
-1. receive a text message from Telegram;
-2. save raw message metadata in PostgreSQL;
-3. enqueue a background processing task;
-4. create a Markdown note from the message;
-5. save the note under `knowledge-base/inbox/`;
-6. persist artifact metadata in PostgreSQL;
-7. return a success message to the user.
+The repository has two runtime processes. The FastAPI and aiogram app
+receives text and dispatches work. A Dramatiq worker consumes tasks through
+Redis and writes Markdown. PostgreSQL owns message, task and artifact state.
 
-AI processing, voice transcription, image understanding, link extraction, Git commits, and GitHub push are not part of the first vertical slice.
-
-## Main value
-
-The value is not just “LLM summarization”.
-
-The project should demonstrate:
-
-* multi-modal input handling;
-* async backend processing;
-* reliable task orchestration;
-* structured AI outputs;
-* deterministic Markdown generation;
-* Git-backed knowledge storage;
-* clean architecture;
-* portfolio-quality engineering decisions.
-
-## Non-goals for MVP
-
-Do not implement in the MVP:
-
-* web UI;
-* multi-user SaaS permissions;
-* vector search;
-* RAG;
-* PDF parsing;
-* Obsidian plugin;
-* complex autonomous agents;
-* LangChain/LangGraph;
-* Kubernetes deployment;
-* advanced GitHub synchronization;
-* automatic publishing.
-
-## Target architecture
-
-Use one repository and two runtime processes:
-
-* `app`: FastAPI + aiogram;
-* `worker`: Dramatiq worker.
-
-Infrastructure:
-
-* PostgreSQL for operational state;
-* Redis for queue/broker and later rate limits;
-* local filesystem for Markdown knowledge base;
-* Git integration later.
-
-## Knowledge-base philosophy
-
-PostgreSQL stores operational metadata.
-
-Markdown files are the source of truth for human-readable knowledge artifacts.
-
-The Markdown structure should be compatible with Obsidian:
-
-* YAML frontmatter;
-* stable file names;
-* tags;
-* backlinks;
-* local asset links;
-* readable headings.
-
-## Engineering principle
-
-Build the project as a sequence of vertical slices.
-
-Each milestone should produce something demonstrable.
+Markdown files are the human-readable record. They use YAML frontmatter and
+stable filenames and can be opened directly in Obsidian.

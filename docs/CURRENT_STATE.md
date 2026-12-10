@@ -159,6 +159,11 @@ database.
 
 ## Verification notes
 
+The Ubuntu portfolio demo (`bash scripts/demo.sh`) runs the dispatcher and
+worker against isolated PostgreSQL and Redis. It verifies that repeated
+submission and queue delivery leave one completed task and one unchanged
+Markdown note in its temporary inbox.
+
 The notes setup command was exercised on Ubuntu with a real Docker Engine,
 temporary notes directories, and an unreachable test socket. The launcher
 was exercised on Ubuntu with a temporary Obsidian vault. Synthetic messages
