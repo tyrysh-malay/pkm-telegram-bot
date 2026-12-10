@@ -1,0 +1,23 @@
+x-notes-runtime: &notes-runtime
+  image: pkm-telegram-bot:notes
+  user: "${PKM_NOTES_UID:?}:${PKM_NOTES_GID:?}"
+  environment:
+    KNOWLEDGE_BASE_PATH: /app/knowledge-base
+    GIT_PUBLICATION_ENABLED: "false"
+  volumes:
+    - type: bind
+      source: "${PKM_NOTES_HOST_PATH:?Run python3 -m app.start_notes}"
+      target: /app/knowledge-base
+      bind:
+        create_host_path: false
+
+services:
+  app:
+    <<: *notes-runtime
+    ports: !reset []
+
+  worker:
+    <<: *notes-runtime
+
+  postgres:
+    ports: !reset []
