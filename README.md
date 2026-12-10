@@ -7,7 +7,34 @@ deterministic Markdown note generation, Artifact persistence, Alembic
 migrations, durable PostgreSQL-backed processing, Redis/Dramatiq delivery,
 Docker Compose, and tests.
 
-## Requirements
+## Set up a notes folder on Ubuntu or macOS
+
+Open a terminal in the project folder and run this command with Python 3.11
+or later.
+
+```bash
+python3 -m app.setup_notes
+```
+
+The wizard checks for Docker, the `docker compose` plugin, and a running
+Docker Engine your user can access. It shows instructions for your operating
+system if a check fails.
+
+* Choose a standalone folder such as `~/PKM Notes`, or enter the path to the
+  root of an existing Obsidian vault and name a new subfolder inside it.
+* Enter paths with spaces directly at the prompts. The parent folder must
+  already exist. The wizard creates one new folder and preserves existing
+  notes. A Git repository is optional.
+* Review both absolute paths. Enter `y` to create the folder and save the
+  configuration, or press Enter to cancel.
+
+The wizard saves the absolute notes path in `setup.json` under
+`~/.config/pkm-telegram-bot/` on Ubuntu (or under an absolute
+`$XDG_CONFIG_HOME/pkm-telegram-bot/` when set) and under
+`~/Library/Application Support/pkm-telegram-bot/` on macOS. This file records
+the storage choice for a future bot setup step.
+
+## Development requirements
 
 * Python 3.11+
 * Docker Compose, optional but recommended

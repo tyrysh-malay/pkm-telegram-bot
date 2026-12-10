@@ -8,6 +8,13 @@ working-tree facts.
 
 ## Working functionality
 
+The terminal notes setup command (`python3 -m app.setup_notes`) checks Docker
+and Compose and prepares a standalone notes folder or a new subfolder in an
+existing Obsidian vault. It creates the folder after confirmation and stores
+the absolute path in a per-user `setup.json` outside the checkout. The folder
+works without a Git repository. Using that configuration to start the bot is
+a later step.
+
 Confirmed working:
 
 * PostgreSQL starts through Docker Compose.
@@ -146,6 +153,11 @@ The application runtime and normal Alembic command still use the development
 database.
 
 ## Verification notes
+
+The notes setup command was exercised on Ubuntu with a real Docker Engine,
+temporary notes directories, and an unreachable test socket. The macOS
+configuration location and Docker Desktop guidance were exercised with the
+platform check mocked. A native macOS run is unverified.
 
 The development image copies the complete application test suite. Repository
 collaboration runs from the host checkout rather than from the application
